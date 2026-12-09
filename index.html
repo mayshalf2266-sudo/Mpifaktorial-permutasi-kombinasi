@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Math Adventure</title>
+<meta name="claude:search" content="Game edukasi matematika berbahasa Indonesia untuk kelas XII tentang faktorial, permutasi, dan kombinasi. Siswa membaca materi, mengerjakan 15 soal pilihan ganda acak dengan pembahasan, mengumpulkan poin, bintang, dan lencana, lalu mengisi refleksi. Tampilan pastel seperti aplikasi belajar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--ink:#27304f;--mute:#5e6785;--blue:#cfe0ff;--blue-d:#4a76d9;--pur:#e2d8ff;--pur-d:#7a5ad6;--yel:#fff0b8;--yel-d:#b8860b;--grn:#cdf2da;--grn-d:#2e9a5b;--red:#ffd9d9;--red-d:#d14646;--sh:0 8px 24px rgba(74,90,160,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a2b;--card:#222640;--ink:#eef0ff;--mute:#aab2d6;--blue:#2b3b6b;--blue-d:#9ebcff;--pur:#3a2f66;--pur-d:#c3b0ff;--yel:#4a4120;--yel-d:#ffd866;--grn:#1f4a36;--grn-d:#7fe0a8;--red:#5a2a2a;--red-d:#ff9a9a;--sh:0 8px 24px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#171a2b;--card:#222640;--ink:#eef0ff;--mute:#aab2d6;--blue:#2b3b6b;--blue-d:#9ebcff;--pur:#3a2f66;--pur-d:#c3b0ff;--yel:#4a4120;--yel-d:#ffd866;--grn:#1f4a36;--grn-d:#7fe0a8;--red:#5a2a2a;--red-d:#ff9a9a;--sh:0 8px 24px rgba(0,0,0,.4)}
+html{height:100%}*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.15;margin:0 0 .5rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:.7rem 1.2rem;font-weight:800;color:var(--ink);transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:1rem}
+.page{display:none}.page.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:.6rem 0;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.pill{background:var(--card);border-radius:99px;padding:.3rem .9rem;box-shadow:var(--sh);font-weight:800;font-size:.9rem}
+.prog{flex:1;min-width:120px;height:14px;background:var(--card);border-radius:99px;overflow:hidden;box-shadow:var(--sh)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue-d),var(--grn-d));transition:width .6s}
+.btn-b{background:var(--blue-d);color:#fff}.btn-p{background:var(--pur-d);color:#fff}.btn-g{background:var(--grn-d);color:#fff}.btn-l{background:var(--card);box-shadow:var(--sh)}
+[data-theme=dark] .btn-b,[data-theme=dark] .btn-p,[data-theme=dark] .btn-g{color:#111}
+.card{background:var(--card);border-radius:24px;padding:1.4rem;box-shadow:var(--sh);margin:1rem 0}
+.hero{text-align:center;padding:2rem 0}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800;letter-spacing:.02em;color:var(--pur-d)}
+.hero p{color:var(--mute);max-width:34rem;margin:.5rem auto 1.5rem}
+.sym{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0}
+.sym span{font:800 1.5rem "Baloo 2",sans-serif;padding:.9rem 1.2rem;border-radius:22px;animation:fl 3s ease-in-out infinite}
+.sym span:nth-child(1){background:var(--blue);color:var(--blue-d)}.sym span:nth-child(2){background:var(--pur);color:var(--pur-d);animation-delay:.5s}.sym span:nth-child(3){background:var(--yel);color:var(--yel-d);animation-delay:1s}
+@keyframes fl{50%{transform:translateY(-10px) rotate(-2deg)}}
+.form{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.2rem}
+input,textarea,select{font:inherit;padding:.7rem 1rem;border-radius:14px;border:2px solid var(--blue);background:var(--card);color:var(--ink);width:100%}
+.form input{width:auto;flex:1 1 200px;max-width:260px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.menu{border-radius:24px;padding:1.4rem;text-align:left;box-shadow:var(--sh);position:relative;min-height:170px}
+.menu .n{font:800 2.4rem "Baloo 2";opacity:.5}.menu .ic{font-size:2.2rem;position:absolute;right:1rem;top:1rem}
+.menu h3{font-size:1.3rem}.menu small{display:block;font-weight:600;color:var(--mute)}
+.m1{background:var(--blue)}.m2{background:var(--pur)}.m3{background:var(--yel)}.m4{background:var(--grn)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.tabs button{background:var(--card);box-shadow:var(--sh)}.tabs button.on{background:var(--pur-d);color:#fff}
+.formula{font:800 1.3rem "Baloo 2",serif;background:var(--yel);padding:.8rem 1rem;border-radius:16px;text-align:center;margin:.8rem 0;overflow-x:auto}
+.box{background:var(--blue);border-radius:16px;padding:1rem;margin:.8rem 0}.box.g{background:var(--grn)}
+.calc{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.calc input{width:5.5rem}
+.res{font:800 1.1rem "Baloo 2";margin-top:.5rem;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;background:var(--blue);margin:.5rem 0;border-radius:16px}
+.opt.ok{background:var(--grn-d);color:#fff;animation:pop .4s}.opt.no{background:var(--red-d);color:#fff;animation:shk .4s}
+[data-theme=dark] .opt.ok,[data-theme=dark] .opt.no{color:#111}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{border-radius:16px;padding:1rem;margin-top:.8rem}.fb.ok{background:var(--grn)}.fb.no{background:var(--red)}
+.tag{display:inline-block;border-radius:99px;padding:.1rem .8rem;font-weight:800;font-size:.85rem;background:var(--pur);color:var(--pur-d)}
+.stars{font-size:3rem;letter-spacing:.3rem}
+.badges{display:flex;gap:.6rem;flex-wrap:wrap}.bd{padding:.5rem .9rem;border-radius:99px;background:var(--card);box-shadow:var(--sh);font-weight:800;opacity:.4;filter:grayscale(1)}.bd.on{opacity:1;filter:none;background:var(--yel)}
+label{display:block;font-weight:800;margin:1rem 0 .3rem}textarea{min-height:80px}
+.conf{position:fixed;left:50%;top:40%;font-size:2rem;pointer-events:none;z-index:20;animation:up 1s forwards}
+@keyframes up{to{transform:translate(var(--x),-160px) rotate(300deg);opacity:0}}
+.toast{position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.2rem;border-radius:99px;font-weight:800;z-index:30;display:none}
+ul{padding-left:1.2rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home" class="page on">
+ <div class="hero">
+  <div class="sym"><span>n!</span><span>P(n,r)</span><span>C(n,r)</span></div>
+  <h1>MATH ADVENTURE</h1>
+  <p>Petualangan Menjelajahi Faktorial, Permutasi, dan Kombinasi.</p>
+  <div class="form">
+   <input id="nm" placeholder="Nama siswa" aria-label="Nama siswa" maxlength="40">
+   <input id="kl" placeholder="Kelas (mis. XII IPA 1)" aria-label="Kelas" maxlength="20">
+  </div>
+  <button class="btn-b" style="font-size:1.2rem;padding:1rem 2.2rem" onclick="start()">Mulai Belajar</button>
+ </div>
+</section>
+
+<section id="menu" class="page">
+ <div class="bar">
+  <button class="btn-l" onclick="go('home')">Beranda</button>
+  <span class="pill" id="hi">Halo!</span><span class="pill">Poin: <b class="pts">0</b></span>
+  <div class="prog" title="Progres belajar"><i class="pb"></i></div><span class="pill pct">0%</span>
+  <button class="btn-l" onclick="music()" id="mb">Musik: mati</button>
+ </div>
+ <h2>Pilih petualanganmu</h2>
+ <div class="grid">
+  <button class="menu m1" onclick="go('tujuan')"><span class="n">01</span><span class="ic">🎯</span><h3>Tujuan Pembelajaran</h3><small>Apa yang akan kamu capai</small></button>
+  <button class="menu m2" onclick="openMateri('F')"><span class="n">02</span><span class="ic">📚</span><h3>Materi Ajar</h3><small>Faktorial, permutasi, kombinasi</small></button>
+  <button class="menu m3" onclick="startQuiz()"><span class="n">03</span><span class="ic">🧩</span><h3>Latihan Soal</h3><small>15 soal acak + pembahasan</small></button>
+  <button class="menu m4" onclick="go('refleksi')"><span class="n">04</span><span class="ic">💭</span><h3>Refleksi Pembelajaran</h3><small>Tuliskan perjalanan belajarmu</small></button>
+ </div>
+ <div class="card"><h3>Lencana</h3><div class="badges" id="badges"></div></div>
+</section>
+
+<section id="tujuan" class="page">
+ <div class="bar"><button class="btn-l" onclick="go('menu')">Kembali ke menu</button><span class="pill">Poin: <b class="pts">0</b></span></div>
+ <div class="card m1"><h2>🎯 Tujuan Pembelajaran</h2>
+  <ul><li>Memahami konsep faktorial.</li><li>Memahami konsep permutasi dan kombinasi.</li><li>Mampu membedakan penggunaan permutasi dan kombinasi.</li><li>Mampu menyelesaikan permasalahan sehari-hari menggunakan konsep faktorial, permutasi, dan kombinasi.</li></ul>
+  <button class="btn-b" onclick="openMateri('F')">Lanjut ke Materi Ajar</button></div>
+</section>
+
+<section id="materi" class="page">
+ <div class="bar"><button class="btn-l" onclick="go('menu')">Kembali ke menu</button><span class="pill">Poin: <b class="pts">0</b></span><div class="prog"><i class="pb"></i></div></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="card" id="mbody"></div>
+</section>
+
+<section id="quiz" class="page">
+ <div class="bar"><button class="btn-l" onclick="go('menu')">Kembali ke menu</button><span class="pill" id="qn">Soal 1/15</span><span class="pill">Poin: <b id="qp">0</b></span><div class="prog"><i id="qb"></i></div></div>
+ <div class="card" id="qbox"></div>
+</section>
+
+<section id="refleksi" class="page">
+ <div class="bar"><button class="btn-l" onclick="go('menu')">Kembali ke menu</button><span class="pill">Poin: <b class="pts">0</b></span></div>
+ <div class="card m4"><h2>💭 Refleksi Pembelajaran</h2>
+  <label for="r1">Apa yang sudah kamu pelajari hari ini?</label><textarea id="r1"></textarea>
+  <label for="r2">Apakah kamu sudah memahami perbedaan faktorial, permutasi, dan kombinasi?</label>
+  <select id="r2"><option>Sudah paham</option><option>Cukup paham</option><option>Masih bingung</option></select>
+  <label for="r3">Materi mana yang paling mudah dipahami?</label>
+  <select id="r3"><option>Faktorial</option><option>Permutasi</option><option>Kombinasi</option></select>
+  <label for="r4">Materi mana yang masih sulit?</label>
+  <select id="r4"><option>Tidak ada</option><option>Faktorial</option><option>Permutasi</option><option>Kombinasi</option></select>
+  <label for="r5">Seberapa percaya diri kamu dalam menyelesaikan soal? <b id="rv">3</b>/5</label>
+  <input type="range" id="r5" min="1" max="5" value="3" oninput="rv.textContent=this.value">
+  <p><button class="btn-g" onclick="saveRef()">Simpan Refleksi</button></p></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var S={pts:0,badges:{},name:"",kls:""};
+var BD=[["F","📘 Penjelajah Faktorial"],["P","📗 Penyusun Permutasi"],["C","📙 Pemilih Kombinasi"],["Q","🏆 Pejuang Latihan"],["R","💬 Pemikir Reflektif"]];
+function f(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r}
+function P(n,r){return f(n)/f(n-r)}
+function C(n,r){return f(n)/(f(r)*f(n-r))}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2200)}
+function go(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("on")});$(id).classList.add("on");window.scrollTo(0,0);upd()}
+function upd(){
+ document.querySelectorAll(".pts").forEach(function(e){e.textContent=S.pts});
+ var n=Object.keys(S.badges).length,p=Math.round(n/5*100);
+ document.querySelectorAll(".pb").forEach(function(e){e.style.width=p+"%"});
+ document.querySelectorAll(".pct").forEach(function(e){e.textContent=p+"%"});
+ $("badges").innerHTML=BD.map(function(b){return '<span class="bd '+(S.badges[b[0]]?"on":"")+'">'+b[1]+'</span>'}).join("");
+ $("hi").textContent="Halo, "+(S.name||"Petualang")+(S.kls?" ("+S.kls+")":"")+"!";
+}
+function award(k,t){if(!S.badges[k]){S.badges[k]=1;S.pts+=20;toast("Lencana baru: "+t+" (+20 poin)");boom();upd()}}
+function start(){S.name=$("nm").value.trim();S.kls=$("kl").value.trim();go("menu")}
+function boom(){["⭐","🎉","✨","🌟","🎊"].forEach(function(c,i){var e=document.createElement("div");e.className="conf";e.textContent=c;e.style.setProperty("--x",(i-2)*60+"px");document.body.appendChild(e);setTimeout(function(){e.remove()},1000)})}
+
+/* Musik latar */
+var AC,mt=null,on=false;
+function music(){
+ on=!on;$("mb").textContent="Musik: "+(on?"nyala":"mati");
+ if(!on){clearInterval(mt);return}
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+  var nt=[261.6,329.6,392,523.3,392,329.6,293.7,349.2,440,587.3,440,349.2],i=0;
+  mt=setInterval(function(){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=nt[i++%nt.length];g.gain.setValueAtTime(.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.45);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.5)},500);
+ }catch(e){on=false;$("mb").textContent="Musik: tidak tersedia"}
+}
+
+/* Materi */
+var MT={
+F:{t:"A. Faktorial",h:'<p>Faktorial dari bilangan asli n (ditulis n!) adalah hasil kali semua bilangan bulat positif dari n turun sampai 1.</p><div class="formula">n! = n × (n−1) × … × 2 × 1</div><p>Ketentuan khusus: <b>0! = 1</b> dan <b>1! = 1</b>.</p><div class="box"><b>Contoh 1.</b> Hitung 5!<br>Langkah 1: 5! = 5 × 4 × 3 × 2 × 1<br>Langkah 2: 5 × 4 = 20, lalu 20 × 3 = 60<br>Langkah 3: 60 × 2 = 120, lalu 120 × 1 = <b>120</b></div><div class="box"><b>Contoh 2.</b> Hitung 7! / 5!<br>7!/5! = (7 × 6 × 5!)/5! = 7 × 6 = <b>42</b></div><div class="box g"><b>Kehidupan sehari-hari:</b> 3 temanmu antre membeli es krim. Banyak urutan antrean = 3! = 3 × 2 × 1 = 6 cara.</div><div class="card" style="box-shadow:none;background:var(--yel)"><b>Coba sendiri (n ≤ 15):</b><div class="calc"><input id="cf" type="number" min="0" max="15" value="5" aria-label="n"><button class="btn-b" onclick="cF()">Hitung n!</button></div><div class="res" id="rf"></div></div>',n:"P"},
+P:{t:"B. Permutasi",h:'<p>Permutasi adalah penyusunan objek dengan <b>memperhatikan urutan</b>. Menyusun r objek dari n objek berbeda:</p><div class="formula">P(n,r) = n! / (n−r)!</div><div class="box"><b>Contoh.</b> Dari 5 siswa dipilih ketua dan wakil ketua. Hitung P(5,2).<br>P(5,2) = 5!/(5−2)! = 5!/3!<br>= (5 × 4 × 3!)/3! = 5 × 4 = <b>20 cara</b></div><div class="box g"><b>Kehidupan sehari-hari:</b> juara 1, 2, dan 3 dari 6 peserta lomba. Urutan penting, jadi P(6,3) = 6 × 5 × 4 = 120 cara. Kode loker, susunan tempat duduk, dan urutan lomba memakai permutasi.</div><div class="card" style="box-shadow:none;background:var(--yel)"><b>Kalkulator P(n,r):</b><div class="calc">n <input id="pn" type="number" min="0" max="15" value="6"> r <input id="pr" type="number" min="0" max="15" value="3"><button class="btn-b" onclick="cPC(0)">Hitung</button></div><div class="res" id="rp"></div></div>',n:"C"},
+C:{t:"C. Kombinasi",h:'<p>Kombinasi adalah pemilihan objek <b>tanpa memperhatikan urutan</b>. Memilih r objek dari n objek berbeda:</p><div class="formula">C(n,r) = n! / [r! (n−r)!]</div><div class="box"><b>Contoh.</b> Dari 5 siswa dipilih 2 orang untuk piket. Hitung C(5,2).<br>C(5,2) = 5!/(2! × 3!) = (5 × 4 × 3!)/(2 × 1 × 3!)<br>= 20/2 = <b>10 cara</b></div><div class="box g"><b>Kehidupan sehari-hari:</b> memilih 3 anggota kelompok dari 8 siswa. Susunan A, B, C sama dengan C, B, A, sehingga C(8,3) = 56 cara.</div><div class="box"><b>Tips membedakan:</b> tanya diri sendiri, apakah menukar urutan mengubah hasil? Jika ya, pakai permutasi. Jika tidak, pakai kombinasi.</div><div class="card" style="box-shadow:none;background:var(--yel)"><b>Kalkulator C(n,r):</b><div class="calc">n <input id="cn" type="number" min="0" max="15" value="8"> r <input id="cr" type="number" min="0" max="15" value="3"><button class="btn-b" onclick="cPC(1)">Hitung</button></div><div class="res" id="rc"></div></div>',n:null}
+};
+function openMateri(k){
+ $("tabs").innerHTML=["F","P","C"].map(function(x){return '<button class="'+(x==k?"on":"")+'" onclick="openMateri(\''+x+'\')">'+MT[x].t+(S.badges[x]?" ✔":"")+'</button>'}).join("");
+ var m=MT[k];
+ $("mbody").innerHTML='<h2>'+m.t+'</h2>'+m.h+'<p><button class="btn-g" onclick="doneMateri(\''+k+'\')">Selesai membaca</button> '+(m.n?'<button class="btn-p" onclick="openMateri(\''+m.n+'\')">Lanjut ke materi berikutnya</button>':'<button class="btn-p" onclick="startQuiz()">Lanjut ke Latihan Soal</button>')+'</p>';
+ go("materi");
+}
+function doneMateri(k){award(k,BD.filter(function(b){return b[0]==k})[0][1]);openMateri(k)}
+function cF(){var n=parseInt($("cf").value);if(isNaN(n)||n<0||n>15){$("rf").textContent="Masukkan n antara 0 dan 15.";return}
+ var s=n<2?"1":Array.from({length:n},function(_,i){return n-i}).join(" × ");$("rf").textContent=n+"! = "+s+" = "+f(n)}
+function cPC(t){var n=parseInt($(t?"cn":"pn").value),r=parseInt($(t?"cr":"pr").value),o=$(t?"rc":"rp");
+ if(isNaN(n)||isNaN(r)||n<0||r<0||n>15||r>n){o.textContent="Syarat: 0 ≤ r ≤ n ≤ 15.";return}
+ o.textContent=t?"C("+n+","+r+") = "+n+"!/("+r+"! × "+(n-r)+"!) = "+C(n,r):"P("+n+","+r+") = "+n+"!/"+(n-r)+"! = "+P(n,r)}
+
+/* Latihan soal */
+var Q=[
+{k:"Faktorial",q:"Nilai dari 5! adalah …",a:f(5),w:[25,60,720],s:"5! = 5 × 4 × 3 × 2 × 1 = 120"},
+{k:"Faktorial",q:"Nilai dari 6! / 4! adalah …",a:f(6)/f(4),w:[2,12,720],s:"6!/4! = (6 × 5 × 4!)/4! = 6 × 5 = 30"},
+{k:"Faktorial",q:"Nilai dari 7! / (5! × 2!) adalah …",a:f(7)/(f(5)*f(2)),w:[42,10,35],s:"7!/(5! × 2!) = (7 × 6 × 5!)/(5! × 2) = 42/2 = 21"},
+{k:"Faktorial",q:"Nilai dari 0! + 1! + 3! adalah …",a:f(0)+f(1)+f(3),w:[6,7,0],s:"0! = 1, 1! = 1, 3! = 6. Jadi 1 + 1 + 6 = 8"},
+{k:"Faktorial",q:"Ada 4 buku berbeda yang akan disusun berjajar di rak. Banyak susunan yang mungkin adalah …",a:f(4),w:[4,16,12],s:"Banyak susunan = 4! = 4 × 3 × 2 × 1 = 24 cara"},
+{k:"Permutasi",q:"Nilai dari P(6,2) adalah …",a:P(6,2),w:[15,12,36],s:"P(6,2) = 6!/(6−2)! = 6!/4! = 6 × 5 = 30"},
+{k:"Permutasi",q:"Dalam lomba lari diikuti 8 pelari. Banyak cara menentukan juara 1, 2, dan 3 adalah …",a:P(8,3),w:[56,24,512],s:"Urutan penting, sehingga P(8,3) = 8!/5! = 8 × 7 × 6 = 336 cara"},
+{k:"Permutasi",q:"Lima siswa akan duduk pada 3 kursi yang berjajar. Banyak susunan duduk yang mungkin adalah …",a:P(5,3),w:[10,15,120],s:"P(5,3) = 5!/2! = 5 × 4 × 3 = 60 cara"},
+{k:"Permutasi",q:"Sebuah kode terdiri atas 4 angka berbeda yang dipilih dari angka 0 sampai 9. Banyak kode yang dapat dibuat adalah …",a:P(10,4),w:[210,10000,720],s:"Angka berbeda dan urutan penting, sehingga P(10,4) = 10 × 9 × 8 × 7 = 5.040 kode"},
+{k:"Permutasi",q:"Dari 7 calon akan dipilih seorang ketua dan seorang wakil ketua. Banyak cara pemilihan adalah …",a:P(7,2),w:[21,14,49],s:"Ketua dan wakil berbeda jabatan, sehingga P(7,2) = 7 × 6 = 42 cara"},
+{k:"Kombinasi",q:"Nilai dari C(6,2) adalah …",a:C(6,2),w:[30,12,36],s:"C(6,2) = 6!/(2! × 4!) = (6 × 5)/(2 × 1) = 15"},
+{k:"Kombinasi",q:"Nilai dari C(8,3) adalah …",a:C(8,3),w:[336,24,112],s:"C(8,3) = 8!/(3! × 5!) = (8 × 7 × 6)/(3 × 2 × 1) = 336/6 = 56"},
+{k:"Kombinasi",q:"Dari 10 siswa akan dipilih 4 orang untuk menjadi anggota kelompok. Banyak cara memilih adalah …",a:C(10,4),w:[5040,40,420],s:"Urutan tidak penting, sehingga C(10,4) = (10 × 9 × 8 × 7)/(4 × 3 × 2 × 1) = 5.040/24 = 210 cara"},
+{k:"Kombinasi",q:"Ada 9 orang saling berjabat tangan, setiap pasang tepat satu kali. Banyak jabat tangan adalah …",a:C(9,2),w:[72,81,18],s:"Jabat tangan A-B sama dengan B-A, sehingga C(9,2) = (9 × 8)/2 = 36"},
+{k:"Kombinasi",q:"Dari 5 siswa putra dan 4 siswa putri akan dipilih 2 putra dan 1 putri sebagai tim. Banyak cara membentuk tim adalah …",a:C(5,2)*C(4,1),w:[20,126,84],s:"C(5,2) × C(4,1) = 10 × 4 = 40 cara"}
+];
+var cur=[],qi=0,sc=0,ben=0,done=false;
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n){return n.toLocaleString("id-ID")}
+function startQuiz(){cur=sh(Q);qi=0;sc=0;ben=0;go("quiz");showQ()}
+function showQ(){
+ var q=cur[qi];$("qn").textContent="Soal "+(qi+1)+"/15";$("qp").textContent=sc*10;$("qb").style.width=(qi/15*100)+"%";$("qb").parentNode.className="prog";
+ var w=q.w.filter(function(x,i,a){return x!=q.a&&a.indexOf(x)==i}),d=1;while(w.length<3){if(w.indexOf(q.a+d)<0&&q.a+d>0)w.push(q.a+d);d++}
+ q.o=sh([q.a].concat(w.slice(0,3)));
+ $("qbox").innerHTML='<span class="tag">'+q.k+'</span><h3 style="margin-top:.6rem">'+q.q+'</h3>'+q.o.map(function(v,i){return '<button class="opt" onclick="ans('+i+')">'+"ABCD"[i]+". "+fmt(v)+'</button>'}).join("")+'<div id="fb"></div>';
+}
+function ans(i){
+ var q=cur[qi],b=document.querySelectorAll(".opt");if(q.done)return;q.done=1;
+ b.forEach(function(x,j){x.disabled=true;if(q.o[j]==q.a)x.classList.add("ok")});
+ var ok=q.o[i]==q.a;
+ if(ok){sc++;boom();$("qp").textContent=sc*10;$("fb").innerHTML='<div class="fb ok"><b>Benar! Hebat! +10 poin 🎉</b><br>'+q.s+'</div>'}
+ else{b[i].classList.add("no");$("fb").innerHTML='<div class="fb no"><b>Belum tepat. Jawaban benar: '+fmt(q.a)+'</b><br>Pembahasan: '+q.s+'</div>'}
+ $("fb").innerHTML+='<p><button class="btn-b" onclick="nextQ()">'+(qi<14?"Soal berikutnya":"Lihat hasil")+'</button></p>';
+}
+function nextQ(){if(qi<14){qi++;showQ()}else fin()}
+function fin(){
+ var st=sc>=13?3:sc>=9?2:sc>=5?1:0,lv=sc>=13?"Master Matematika":sc>=9?"Ahli":sc>=5?"Petualang":"Pemula";
+ S.pts+=sc*10;upd();$("qb").style.width="100%";
+ $("qbox").innerHTML='<div style="text-align:center"><h2>Hasil Latihan</h2><div class="stars">'+"⭐".repeat(st)+"☆".repeat(3-st)+'</div><h3>Level: '+lv+'</h3><p>Benar <b>'+sc+'</b> dari 15 soal. Skor akhir: <b>'+sc*10+'</b> dari 150.</p><p>'+(st==3?"Luar biasa! Kamu menguasai materi ini.":st>=1?"Bagus! Baca ulang materi lalu coba lagi untuk bintang lebih banyak.":"Ayo baca materinya lagi, lalu coba lagi.")+'</p><button class="btn-b" onclick="startQuiz()">Main lagi (soal diacak)</button> <button class="btn-p" onclick="go(\'refleksi\')">Lanjut ke Refleksi</button> <button class="btn-l" onclick="go(\'menu\')">Menu utama</button></div>';
+ award("Q","🏆 Pejuang Latihan");if(st==3)boom();
+}
+
+/* Refleksi */
+function saveRef(){
+ var d={a:$("r1").value,b:$("r2").value,c:$("r3").value,d:$("r4").value,e:$("r5").value};
+ try{localStorage.setItem("ma-refleksi",JSON.stringify(d))}catch(e){}
+ award("R","💬 Pemikir Reflektif");toast("Refleksi tersimpan. Terima kasih, "+(S.name||"Petualang")+"!");
+}
+try{var sv=JSON.parse(localStorage.getItem("ma-refleksi")||"null");if(sv){$("r1").value=sv.a;$("r2").value=sv.b;$("r3").value=sv.c;$("r4").value=sv.d;$("r5").value=sv.e;$("rv").textContent=sv.e}}catch(e){}
+upd();
+</script>
+</body>
+</html>
